@@ -70,10 +70,21 @@ npm run build
 Produces a static export in `/out`. Required before deploying manually.
 
 ```bash
-npm start
+npx serve out
 ```
 
-Serves the `/out` build locally for production preview.
+Serves the `/out` build locally for production preview. `npm start` (`next start`) does not work with `output: "export"`.
+
+## Bundled sub-apps
+
+`npm run build` runs two sync scripts before `next build`. Each one puts a separate app under `public/`, so it ships with the site:
+
+| Path | Source repo | Script | What it does |
+|---|---|---|---|
+| `/em-spectrum/` | [wannabexaker/EM_Spectrum](https://github.com/wannabexaker/EM_Spectrum) | `scripts/sync-em-spectrum.mjs` | Builds the app with base path `/em-spectrum` and copies its `out/` to `public/em-spectrum/` |
+| `/mcq-trainer/` | [wannabexaker/MCQ](https://github.com/wannabexaker/MCQ) | `scripts/sync-mcq.mjs` | Copies the static MCQ Trainer files to `public/mcq-trainer/` |
+
+Locally the sources are read from `../EM_Spectrum/em-spectrum` and `../mcq`, or from `EM_SPECTRUM_PATH` and `MCQ_PATH`. If a source is missing, its script skips it and the build continues without that sub-app. In CI (`CI` is set) a missing source fails the build instead, so a deploy never ships a sub-app link that returns 404. Both output folders are git-ignored.
 
 ## Project Structure
 
@@ -110,7 +121,7 @@ wannabexaker.github.io/
 
 Project descriptions in the Projects section come from the `fallbackProjects` array in `projects.tsx`, not from GitHub API responses. The API is used only for metadata (repo ID, URL, creation date) while description copy is controlled locally.
 
-Deployment is fully automated: any push to `main` triggers the GitHub Actions workflow, which runs `npm ci`, `npm run build`, and uploads `/out` to GitHub Pages via the official `actions/deploy-pages` action.
+Deployment is fully automated: any push to `main` triggers the GitHub Actions workflow (it can also be started by hand), which checks out this repo plus `EM_Spectrum` and `MCQ`, runs `npm ci` and `npm run build` on Node 24, and uploads `/out` to GitHub Pages via the official `actions/deploy-pages` action.
 
 ## License
 

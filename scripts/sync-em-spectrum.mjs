@@ -41,6 +41,12 @@ function copyRecursive(source, destination) {
 }
 
 if (!fs.existsSync(sourcePath)) {
+  // In CI a missing source would deploy a site whose /em-spectrum/ is a 404 behind
+  // a green run. Fail instead, so Pages keeps the last good deployment live.
+  if (process.env.CI) {
+    console.error(`[sync-em-spectrum] Source not found at ${sourcePath}. Failing the CI build.`);
+    process.exit(1);
+  }
   console.log(`[sync-em-spectrum] Source not found at ${sourcePath}. Skipping sync.`);
   process.exit(0);
 }

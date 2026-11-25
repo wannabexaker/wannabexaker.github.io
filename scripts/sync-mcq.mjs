@@ -31,6 +31,12 @@ function copyRecursive(source, destination) {
 }
 
 if (!fs.existsSync(sourcePath)) {
+  // In CI a missing source would deploy a site whose /mcq-trainer/ is a 404 behind
+  // a green run. Fail instead, so Pages keeps the last good deployment live.
+  if (process.env.CI) {
+    console.error(`[sync-mcq] Source not found at ${sourcePath}. Failing the CI build.`);
+    process.exit(1);
+  }
   console.log(`[sync-mcq] Source not found at ${sourcePath}. Skipping sync.`);
   process.exit(0);
 }
