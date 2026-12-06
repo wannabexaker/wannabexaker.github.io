@@ -206,7 +206,8 @@ export function ProjectsSection() {
                 <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">The Eye</span>
                 <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">Radevu</span>
                 <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">Cypher</span>
-                <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">VC Hub</span>
+                <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">vibe check</span>
+                <span className="rounded border border-purple-400/30 bg-purple-500/15 px-1 text-purple-100">EM Spectrum</span>
               </div>
               <div className="absolute bottom-1 left-2 right-2 flex items-center justify-between text-purple-300/60">
                 <span>&#9635; start</span>
@@ -224,7 +225,7 @@ export function ProjectsSection() {
 
       {/* Featured: EM Spectrum */}
       <a
-        href="/em-spectrum/"
+        href="https://emspectrum.olamov.com/"
         target="_blank"
         rel="noopener noreferrer"
         className="group relative mt-5 block overflow-hidden rounded-xl border border-primary/30 bg-gradient-to-br from-primary/7 via-black/70 to-secondary/8 p-6 transition-all duration-300 hover:border-primary/70 hover:shadow-[0_0_38px_rgba(0,255,136,0.16)]"
@@ -244,7 +245,7 @@ export function ProjectsSection() {
               EM Spectrum Explorer
             </h3>
             <p className="mt-1 max-w-xl text-xs leading-5 text-pretty text-muted-foreground">
-              Interactive WebGL atlas of the whole spectrum (10⁻¹⁴–10²⁶ Hz) on one logarithmic axis. Educational mode maps 130 cited phenomena and debunks popular frequency myths; professional mode covers ITU bands and 57 technology allocations, each citing its governing standard. Clickable markers, search, deep links, full keyboard and screen-reader access.
+              Interactive WebGL atlas of the whole spectrum (10⁻¹⁴–10²⁶ Hz) on one logarithmic axis. Educational mode maps 130 cited phenomena and debunks popular frequency myths; professional mode covers ITU bands and 57 technology allocations, each citing its governing standard. Clickable markers, search, deep links, full keyboard and screen-reader access. A companion Fourier Lab builds signals from real waves.
             </p>
             <div className="mt-4 flex items-center gap-2 font-mono text-sm text-primary opacity-80 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-1">
               Open live demo

@@ -158,7 +158,7 @@ const jsonLd = {
             name: "EM Spectrum Explorer",
             description:
               "Interactive electromagnetic spectrum atlas with WebGL zoom/pan - RF bands, wireless technologies, and modulation types.",
-            url: `${SITE_URL}/em-spectrum/`,
+            url: "https://emspectrum.olamov.com/",
             applicationCategory: "EducationalApplication",
             author: { "@id": `${SITE_URL}/#person` },
           },

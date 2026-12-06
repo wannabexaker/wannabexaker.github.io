@@ -23,12 +23,13 @@ Statically exported Next.js site deployed to GitHub Pages. All content is hardco
 ## Features
 
 - Home page with Hero, About, Skills, Projects and Contact sections
-- Featured project cards for OlamovOS (olamov.com), EM Spectrum, MCQ Trainer and Fit Sentry (Google Play)
+- Featured project cards for OlamovOS (olamov.com), EM Spectrum (emspectrum.olamov.com), MCQ Trainer and Fit Sentry (Google Play)
 - Pinned repository cards for NetSentry, SafestNotes, PMD and The Eye in the Sky, with GitHub metadata fetched client-side and a hardcoded fallback
 - NetSentry demo video in a modal that closes on `Escape`
 - Writeup pages for SQL injection and for social engineering and physical security under `/writeups/`
 - Full-stack and network/telecom CV downloads, and copy-to-clipboard email in Contact
-- EM Spectrum at `/em-spectrum/` and MCQ Trainer at `/mcq-trainer/`, built from their own repositories
+- MCQ Trainer at `/mcq-trainer/`, built from its own repository
+- `/em-spectrum/` redirects to the standalone EM Spectrum site, so old links keep working
 - Page metadata, JSON-LD, an Open Graph image, and generated `sitemap.xml`, `robots.txt` and web manifest
 - Fit Sentry privacy policy at `/fit-sentry/privacy.html`
 - Framer Motion animations that are skipped when the OS reduced-motion setting is on
@@ -83,27 +84,27 @@ npm run lint
 
 `npm start` (`next start`) does not work with `output: "export"`.
 
-## Bundled sub-apps
+## Bundled sub-app
 
-`npm run build` runs two sync scripts before `next build`. Each one puts a separate app under `public/`:
+`npm run build` runs a sync script before `next build` that puts a separate app under `public/`:
 
 | Path | Source repo | Script | What it does |
 |---|---|---|---|
-| `/em-spectrum/` | [wannabexaker/EM_Spectrum](https://github.com/wannabexaker/EM_Spectrum) | `scripts/sync-em-spectrum.mjs` | Builds the app with base path `/em-spectrum` and copies its `out/` to `public/em-spectrum/` |
 | `/mcq-trainer/` | [wannabexaker/MCQ](https://github.com/wannabexaker/MCQ) | `scripts/sync-mcq.mjs` | Copies the static MCQ Trainer files to `public/mcq-trainer/` |
 
-To include them in a local build, clone both next to this repository, or point `EM_SPECTRUM_PATH` and `MCQ_PATH` at existing clones:
+To include it in a local build, clone it next to this repository, or point `MCQ_PATH` at an existing clone:
 
 ```bash
-git clone https://github.com/wannabexaker/EM_Spectrum ../EM_Spectrum/em-spectrum
 git clone https://github.com/wannabexaker/MCQ ../mcq
 ```
 
-A missing source is skipped locally and the build continues without that sub-app. In CI it fails the build instead, so GitHub Pages keeps the last good deployment. Both output folders are git-ignored.
+A missing source is skipped locally and the build continues without the sub-app. In CI it fails the build instead, so GitHub Pages keeps the last good deployment. The output folder is git-ignored.
+
+EM Spectrum used to be bundled the same way at `/em-spectrum/`; it is now its own site at [emspectrum.olamov.com](https://emspectrum.olamov.com/), and `public/em-spectrum/index.html` only redirects there.
 
 ## Deployment
 
-A push to `main`, or a manual run, starts `.github/workflows/deploy.yml`. It checks out this repository, `EM_Spectrum` and `MCQ`, runs `npm ci` and `npm run build`, and publishes `out/` with `actions/deploy-pages`.
+A push to `main`, or a manual run, starts `.github/workflows/deploy.yml`. It checks out this repository and `MCQ`, runs `npm ci` and `npm run build`, and publishes `out/` with `actions/deploy-pages`.
 
 ## Project Structure
 
@@ -130,9 +131,9 @@ wannabexaker.github.io/
 │   ├── og.png                          Open Graph image
 │   ├── screenshots/                    pinned repository previews
 │   ├── videos/                         NetSentry demo video
+│   ├── em-spectrum/index.html          redirect to emspectrum.olamov.com
 │   └── fit-sentry/privacy.html         Fit Sentry privacy policy
 ├── scripts/
-│   ├── sync-em-spectrum.mjs            builds EM Spectrum into public/em-spectrum/
 │   └── sync-mcq.mjs                    copies MCQ Trainer into public/mcq-trainer/
 ├── .github/workflows/deploy.yml        build and deploy to GitHub Pages
 ├── next.config.ts                      static export config

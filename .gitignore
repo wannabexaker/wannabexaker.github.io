@@ -14,7 +14,6 @@ node_modules/
 .next/
 out/
 build/
-public/em-spectrum/
 public/mcq-trainer/
 
 # Coverage
